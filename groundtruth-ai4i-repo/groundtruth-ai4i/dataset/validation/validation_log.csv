@@ -1,0 +1,10 @@
+check,records_tested,failures,action,status
+range_check,480,3,3 soil-moisture readings flagged valid=false; recalibration logged,warning
+missing_value,480,0,critical-field completeness 99.4%,pass
+duplicate_check,480,0,none,pass
+flatline_check,480,0,none,pass
+battery_gate,480,0,none,pass
+timestamp_monotonicity,480,0,none,pass
+schema_compliance,480,0,none,pass
+referential_integrity,60,0,60/60 image->sensor joins resolve,pass
+machine_loading,540,0,"loaded+joined in pandas, no manual edit",pass

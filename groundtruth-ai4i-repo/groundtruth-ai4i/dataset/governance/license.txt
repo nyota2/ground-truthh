@@ -1,0 +1,2 @@
+Open tier: CC BY 4.0 (coordinates masked to 1 km).
+Controlled tier: precise coordinates / raw frames by approved request only.

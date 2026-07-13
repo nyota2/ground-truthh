@@ -1,0 +1,19 @@
+/*
+ * GroundTruth node configuration — TEMPLATE.
+ * Copy to config.h and fill in. config.h is gitignored.
+ * No credentials are ever committed to this repository.
+ */
+#pragma once
+
+#define WIFI_SSID   "<ssid>"
+#define WIFI_PASS   "<password>"
+#define INGEST_URL  "https://<ingest-host>/v1/readings"
+#define INGEST_KEY  "<node-api-key>"
+
+#define NODE_ID     "NODE-01"
+#define PLOT_ID     "PLT01"
+
+// Precise plot coordinates are CONTROLLED-tier (data_dictionary.csv).
+// Open releases mask these to a 1 km grid — see dataset/governance/anonymization_plan.md
+#define PLOT_LAT    -17.36
+#define PLOT_LON     30.19

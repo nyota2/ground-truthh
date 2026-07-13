@@ -1,0 +1,22 @@
+field_name,display_name,description,data_type,required,allowed_values,unit,example,missing_value_rule,sensitivity,validation_rule,source
+record_id,Record ID,Unique sensor reading identifier,string,Yes,pattern PLOTID-ISOTIME,,PLT01-20260701T0600,not permitted,public,regex + uniqueness,node firmware
+node_id,Node ID,Sensor node that produced the reading,string,Yes,registered nodes,,NODE-01,not permitted,public,in device register,device register
+plot_id,Plot ID,Physical plot identifier,string,Yes,registered plots,,PLOT-CHK-01,not permitted,public,in plot register,plot register
+timestamp,Timestamp,Reading capture time,datetime,Yes,ISO 8601 +02:00,,2026-07-01T06:00:00+02:00,not permitted,public,ISO 8601 parse + monotonic,node RTC/NTP
+soil_moisture_pct,Soil moisture,"Volumetric soil moisture, relative/calibrated",float,Yes,0-100,%,62.0,null + error log,public,range check,capacitive probe
+soil_temp_c,Soil temperature,Soil temperature at 5 cm depth,float,Yes,0-60,degC,16.2,null + error log,public,range check,DS18B20
+air_temp_c,Air temperature,Ambient air temperature,float,Yes,-5-55,degC,21.4,null + error log,public,range check,DHT22
+humidity_pct,Relative humidity,Ambient relative humidity,float,Yes,0-100,%RH,55.1,null + error log,public,range check,DHT22
+light_lux,Illuminance,Ambient light level,float,Yes,0-120000,lux,88200,null + error log,public,range check,BH1750
+pressure_hpa,Pressure,Barometric pressure,float,Yes,800-1100,hPa,872.4,null + error log,public,range check,BMP280
+battery_v,Battery voltage,Node supply voltage (health/reliability),float,Yes,3.0-4.3,V,4.08,null + error log,internal,range + reliability gate,node ADC
+gps_lat,Latitude,"Plot latitude, masked to 1 km in open release",float,Yes,-22 to -15,deg,-17.36,not permitted,controlled,range check,GPS/survey
+gps_lon,Longitude,"Plot longitude, masked to 1 km in open release",float,Yes,25 to 34,deg,30.19,not permitted,controlled,range check,GPS/survey
+valid,Valid flag,Passed automated QC checks,boolean,Yes,true|false,,true,not permitted,public,QC pipeline,validator
+image_id,Image ID,Unique frame identifier,string,Yes,pattern IMG-PLOTID-YYYYMMDDHH,,IMG-PLT01-2026070112,not permitted,public,regex + uniqueness,camera firmware
+filename,Filename,Image file name in raw/images,string,Yes,plotid_YYYYMMDD_HHMM.jpg,,plt01_20260701_1200.jpg,not permitted,public,file exists in manifest,camera firmware
+linked_record_id,Linked record ID,FK to nearest sensor reading,string,Yes,FK -> record_id,,PLT01-20260701T1200,not permitted,public,referential integrity,join pipeline
+days_after_sowing,Days after sowing,Days since sowing date,integer,Yes,>=0,days,4,not permitted,public,range check,plot log
+growth_stage,Growth stage,Maize early-stage class,category,Yes,pre_emergence|emergence|seedling_V1|seedling_V2|established,,emergence,not permitted,public,taxonomy check,annotator
+germinated,Germinated,Visible emergence occurred,boolean,Yes,true|false,,true,not permitted,public,taxonomy check,annotator
+stress_flag,Stress flag,Visible early stress class,category,Yes,none|moisture_stress|discoloration|damage,,none,not permitted,public,taxonomy check,annotator

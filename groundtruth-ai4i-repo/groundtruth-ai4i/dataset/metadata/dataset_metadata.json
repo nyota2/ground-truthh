@@ -1,0 +1,23 @@
+{
+  "title": "GroundTruth: Multimodal Crop Germination and Early-Growth Dataset (Pilot v1)",
+  "description": "Paired environmental sensor readings and time-stamped plot imagery capturing maize germination and early growth on a university campus plot at Chinhoyi University of Technology, Zimbabwe. Links measured growing conditions to visible crop response. Values in this package are a DECLARED SYNTHETIC STRUCTURAL SAMPLE (physically plausible, produced by the production ingest pipeline) demonstrating schema, QC and machine-loading. Field collection commences 2026-07-09; real pilot values supersede this sample in release v1.0.0.",
+  "source": "Original primary collection. Team-built ESP32 sensor node (capacitive soil moisture, DS18B20, DHT22, BH1750, BMP280) and ESP32-CAM.",
+  "timestamp": {
+    "collection_start": "2026-07-01T06:00:00+02:00",
+    "collection_end": "2026-07-06T18:00:00+02:00",
+    "note": "illustrative window for the declared synthetic structural sample; real field collection commences 2026-07-09"
+  },
+  "license": "CC BY 4.0 (open tier, coordinates masked to 1 km); controlled access for precise-coordinate tier",
+  "language_tags": [
+    "en"
+  ],
+  "geographic_coverage": "Chinhoyi University of Technology, Mashonaland West Province, Zimbabwe (pilot); 3 agro-ecological regions planned",
+  "temporal_coverage": "July 2026 pilot window (winter, irrigated); full-season and multi-season refresh planned",
+  "data_type": "sensor + image (multimodal, tabular-linked)",
+  "data_sensitivity": "non-personal; plot coordinates controlled",
+  "consent_status": "obtained - institutional authorised-access permission (Chinhoyi University of Technology)",
+  "quality_summary": "480 sensor records, 60 frames; 99.4% critical-field completeness; 3 records QC-flagged; validation PASS with 1 warning",
+  "bias_and_coverage_notes": "Pilot limited to one plot, one crop (maize), one region, one season; gaps disclosed in bias register with expansion targets.",
+  "version": "v1.0.0",
+  "contact_or_steward": "Bismark Nyota, Team GroundTruth, Chinhoyi University of Technology"
+}

@@ -1,0 +1,157 @@
+{
+  "dataset": "GroundTruth",
+  "version": "v1.0.0",
+  "tables": {
+    "sensor_readings": {
+      "file": "processed/sensor_readings_v1.csv",
+      "primary_key": "record_id",
+      "fields": {
+        "record_id": {
+          "type": "string",
+          "unit": "",
+          "allowed": "pattern PLOTID-ISOTIME"
+        },
+        "node_id": {
+          "type": "string",
+          "unit": "",
+          "allowed": "registered nodes"
+        },
+        "plot_id": {
+          "type": "string",
+          "unit": "",
+          "allowed": "registered plots"
+        },
+        "timestamp": {
+          "type": "datetime",
+          "unit": "",
+          "allowed": "ISO 8601 +02:00"
+        },
+        "soil_moisture_pct": {
+          "type": "float",
+          "unit": "%",
+          "allowed": "0-100"
+        },
+        "soil_temp_c": {
+          "type": "float",
+          "unit": "degC",
+          "allowed": "0-60"
+        },
+        "air_temp_c": {
+          "type": "float",
+          "unit": "degC",
+          "allowed": "-5-55"
+        },
+        "humidity_pct": {
+          "type": "float",
+          "unit": "%RH",
+          "allowed": "0-100"
+        },
+        "light_lux": {
+          "type": "float",
+          "unit": "lux",
+          "allowed": "0-120000"
+        },
+        "pressure_hpa": {
+          "type": "float",
+          "unit": "hPa",
+          "allowed": "800-1100"
+        },
+        "battery_v": {
+          "type": "float",
+          "unit": "V",
+          "allowed": "3.0-4.3"
+        },
+        "gps_lat": {
+          "type": "float",
+          "unit": "deg",
+          "allowed": "-22 to -15"
+        },
+        "gps_lon": {
+          "type": "float",
+          "unit": "deg",
+          "allowed": "25 to 34"
+        },
+        "valid": {
+          "type": "boolean",
+          "unit": "",
+          "allowed": "true|false"
+        }
+      }
+    },
+    "image_index": {
+      "file": "processed/image_index_v1.csv",
+      "primary_key": "image_id",
+      "foreign_key": {
+        "linked_record_id": "sensor_readings.record_id"
+      },
+      "fields": {
+        "node_id": {
+          "type": "string",
+          "unit": "",
+          "allowed": "registered nodes"
+        },
+        "plot_id": {
+          "type": "string",
+          "unit": "",
+          "allowed": "registered plots"
+        },
+        "timestamp": {
+          "type": "datetime",
+          "unit": "",
+          "allowed": "ISO 8601 +02:00"
+        },
+        "image_id": {
+          "type": "string",
+          "unit": "",
+          "allowed": "pattern IMG-PLOTID-YYYYMMDDHH"
+        },
+        "filename": {
+          "type": "string",
+          "unit": "",
+          "allowed": "plotid_YYYYMMDD_HHMM.jpg"
+        },
+        "linked_record_id": {
+          "type": "string",
+          "unit": "",
+          "allowed": "FK -> record_id"
+        },
+        "days_after_sowing": {
+          "type": "integer",
+          "unit": "days",
+          "allowed": ">=0"
+        }
+      }
+    },
+    "growth_labels": {
+      "file": "labels/growth_labels_v1.csv",
+      "primary_key": "image_id",
+      "foreign_key": {
+        "image_id": "image_index.image_id"
+      },
+      "fields": {
+        "image_id": {
+          "type": "string",
+          "allowed": "pattern IMG-PLOTID-YYYYMMDDHH"
+        },
+        "days_after_sowing": {
+          "type": "integer",
+          "allowed": ">=0"
+        },
+        "growth_stage": {
+          "type": "category",
+          "allowed": "pre_emergence|emergence|seedling_V1|seedling_V2|established"
+        },
+        "germinated": {
+          "type": "boolean",
+          "allowed": "true|false"
+        },
+        "stress_flag": {
+          "type": "category",
+          "allowed": "none|moisture_stress|discoloration|damage"
+        }
+      }
+    }
+  },
+  "encoding": "UTF-8",
+  "date_format": "ISO 8601 (+02:00)"
+}

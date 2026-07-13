@@ -1,0 +1,59 @@
+{
+  "rules": [
+    {
+      "check": "range_check",
+      "applies_to": "all numeric fields",
+      "pass": "value within data_dictionary range",
+      "fail": "flag valid=false + log"
+    },
+    {
+      "check": "missing_value",
+      "applies_to": "critical fields",
+      "pass": ">=95% complete",
+      "warning": "90-95%",
+      "fail": "<90%"
+    },
+    {
+      "check": "duplicate_check",
+      "applies_to": "node_id+timestamp",
+      "pass": "0 duplicates",
+      "fail": "collapse + log"
+    },
+    {
+      "check": "flatline_check",
+      "applies_to": "sensor channels",
+      "pass": "no stuck value over 8 readings",
+      "fail": "flag sensor"
+    },
+    {
+      "check": "battery_gate",
+      "applies_to": "battery_v",
+      "pass": ">=3.3V",
+      "warning": "<3.3V readings flagged unreliable"
+    },
+    {
+      "check": "timestamp_monotonicity",
+      "applies_to": "timestamp",
+      "pass": "strictly increasing per node",
+      "fail": "flag + log"
+    },
+    {
+      "check": "schema_compliance",
+      "applies_to": "all files",
+      "pass": "types+allowed values match schema.json",
+      "fail": "reject row"
+    },
+    {
+      "check": "referential_integrity",
+      "applies_to": "linked_record_id",
+      "pass": "all resolve to record_id",
+      "fail": "flag orphan"
+    },
+    {
+      "check": "machine_loading",
+      "applies_to": "package",
+      "pass": "loads+joins in pandas with no manual edit",
+      "fail": "block release"
+    }
+  ]
+}

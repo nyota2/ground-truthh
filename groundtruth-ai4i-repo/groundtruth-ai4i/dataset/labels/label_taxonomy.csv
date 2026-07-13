@@ -1,0 +1,10 @@
+label,field,definition,positive_example,negative_example
+pre_emergence,growth_stage,No shoot visible above soil surface,bare soil over sown seed,green shoot breaking surface
+emergence,growth_stage,Coleoptile/shoot visible breaking the surface,first green tip visible,two full leaves unfolded
+seedling_V1,growth_stage,First true leaf fully unfolded,one collar-visible leaf,only coleoptile tip
+seedling_V2,growth_stage,Second true leaf fully unfolded,two collar-visible leaves,single leaf only
+established,growth_stage,"Three or more leaves, stable seedling",sturdy multi-leaf seedling,just-emerged tip
+none,stress_flag,No visible stress,"uniform green, upright",yellowing or wilting
+moisture_stress,stress_flag,Wilting/curling from water stress,curled drooping leaves,turgid upright leaves
+discoloration,stress_flag,Abnormal colour (yellow/purple),yellow or purple leaf,uniform healthy green
+damage,stress_flag,Physical/pest damage,"holes, cut, chewed edges",intact leaf
